@@ -1,0 +1,141 @@
+# Workflow: GEARS Diagnostic
+# ID: WF-OPS-01
+# Tipo: one-shot
+# Versão: 1.0
+
+name: "GEARS Diagnostic"
+id: "WF-OPS-01"
+type: "one-shot"
+version: "1.0"
+
+description: |
+  Workflow de diagnóstico operacional completo usando framework GEARS.
+  Produz mapa de gargalos priorizados e plano de ação 30 dias.
+  Cobre as 5 dimensões: Gargalos, Eficiência, Automação, Repetibilidade e Stack.
+
+quando_usar:
+  - "Primeiro contato com operações da empresa ou área"
+  - "Review trimestral de operações"
+  - "Nova área ou processo sendo estruturado"
+  - "Suspeita de ineficiência sistêmica"
+  - "Antes de contratar — entender o que pode ser automatizado vs delegado"
+
+pre_requisitos:
+  - "Acesso ao time para entrevistas e observação (ou descrição do usuário)"
+  - "Visibilidade das ferramentas e processos atuais"
+  - "Objetivos de negócio claros (OKRs, metas do context.md)"
+
+fases:
+  fase_1:
+    nome: "Gargalos & Eficiência"
+    agentes:
+      - lider: "ops-strategist"
+      - suporte: []
+    tasks:
+      - "/gestao/ops-squad/tasks/task-process-mapping.md"
+    checklists: []
+    output: |
+      - Lista de processos recorrentes identificados
+      - Mapa de gargalos por tipo (Fila, Dependência, Decisão, Conhecimento, Ferramenta)
+      - Key person risks identificados (quem / o que morre se sair)
+      - Estimativa de horas/semana perdidas em cada gargalo
+      - Desperdícios identificados (retrabalho, espera, transferências desnecessárias)
+    duracao_estimada: "1-2 horas"
+
+  fase_2:
+    nome: "Automação & Repetibilidade"
+    agentes:
+      - lider: "ops-strategist"
+      - suporte: ["tiago-forte"]
+    tasks:
+      - "/gestao/ops-squad/checklists/checklist-automation-readiness.md"
+    checklists:
+      - "/gestao/ops-squad/checklists/checklist-automation-readiness.md"
+    output: |
+      - Assessment de automação: processos manuais vs automatizáveis
+      - Candidatos a automação priorizados por (frequência × tempo economizado)
+      - Avaliação de prontidão para cada candidato (checklist aplicado)
+      - SOPs existentes avaliados (qualidade, cobertura, atualização)
+      - Processos sem documentação identificados (knowledge silos)
+    duracao_estimada: "1-2 horas"
+
+  fase_3:
+    nome: "Stack & Priorização"
+    agentes:
+      - lider: "ops-strategist"
+    tasks: []
+    checklists: []
+    output: |
+      - Stack inventory completo (ferramentas, custos mensais, quem usa, sobreposições)
+      - Top 5 gargalos priorizados por (impacto × viabilidade) / esforço
+      - Plano de ação 30 dias com owners e prazos
+      - Quick wins identificados (implementáveis em < 1 semana)
+      - GEARS Map consolidado com score por dimensão (1-5)
+    duracao_estimada: "1 hora"
+
+metricas_sucesso:
+  - metrica: "GEARS Map completo"
+    meta: "Todas as 5 dimensões documentadas com dados reais, não estimativas"
+  - metrica: "Top 5 gargalos priorizados"
+    meta: "Priorizados com critério quantificado (horas/semana × impacto na receita)"
+  - metrica: "Plano de ação 30 dias"
+    meta: "Ações com owners definidos e prazos realistas para equipe de 6 pessoas"
+  - metrica: "Quick wins identificados"
+    meta: "Ao menos 2 melhorias implementáveis em < 1 semana"
+
+output_formato: |
+  GEARS DIAGNOSTIC: [área ou empresa]
+  DATA: [data]
+
+  GARGALOS (G):
+    1. [Gargalo] — Tipo: [tipo] — Impacto: [X h/semana] — Owner: [pessoa]
+    2. [Gargalo] — Tipo: [tipo] — Impacto: [X h/semana] — Owner: [pessoa]
+
+  EFICIÊNCIA (E):
+    Desperdiços identificados: [lista]
+    Horas/semana estimadas: [N]
+
+  AUTOMAÇÃO (A):
+    Candidatos: [lista com score de prontidão]
+    Prioridade #1: [processo] — ROI estimado: [X meses]
+
+  REPETIBILIDADE (R):
+    Processos com SOP: [N de total]
+    Key person risks: [lista]
+
+  STACK (S):
+    Ferramentas: [N] — Custo total: R$ [X]/mês
+    Overlaps: [lista]
+    Gaps: [lista]
+
+  PLANO DE AÇÃO 30 DIAS:
+    Semana 1: [ação] — Owner: [pessoa] — Impacto: [X]
+    Semana 2: [ação] — Owner: [pessoa] — Impacto: [X]
+    Semana 3-4: [ação] — Owner: [pessoa] — Impacto: [X]
+
+  QUICK WINS (< 1 semana):
+    1. [ação] — [impacto estimado]
+    2. [ação] — [impacto estimado]
+
+escalacoes:
+  - situacao: "Gargalo envolve decisão de produto ou tecnologia"
+    destino: "@produto"
+    motivo: "Gargalos técnico-operacionais precisam de input de engenharia"
+  - situacao: "Custo de ferramentas requer aprovação ou orçamento adicional"
+    destino: "@financeiro"
+    motivo: "Investimento em stack precisa de análise de runway e ROI financeiro"
+  - situacao: "Gargalo é a estrutura do time ou acúmulo de funções (ex: Marina)"
+    destino: "@lideranca"
+    motivo: "Delegação e org design são pré-requisitos para destravar gargalo humano"
+  - situacao: "Diagnóstico revela problema que afeta múltiplas áreas"
+    destino: "@orquestrador"
+    motivo: "Decisão cross-área requer coordenação estratégica"
+
+adaptacao_nova_safra: |
+  Para Nova Safra Digital (6 pessoas, MRR R$18.000, runway 8 meses):
+  - Marina acumulando CEO + vendas + CS é o gargalo estrutural #1
+  - Onboarding dependente de Juliana é o processo de maior risco operacional
+  - Stack de R$1.200/mês em SaaS merece auditoria — oportunidade de corte ou consolidação
+  - Qualquer automação recomendada deve ter ROI em até 3 meses
+  - SOPs de 1-2 páginas — zero burocracia, máximo acionabilidade
+  - Priorizar automações que liberam Marina para vendas (impacto direto no runway)
