@@ -48,7 +48,7 @@
 **Ferramentas MCP:**
 | Ferramenta | Ação | Permissão |
 |-----------|------|-----------|
-| Clint CRM | Consultar deals fechados/perdidos no mês | READ |
+| CRM | Consultar deals fechados/perdidos no mês | READ |
 
 **Procedimento:**
 1. Calcular variação de MRR:
@@ -90,8 +90,8 @@
 **Ferramentas MCP:**
 | Ferramenta | Ação | Permissão |
 |-----------|------|-----------|
-| Clint CRM | Listar deals por estágio | READ |
-| Clint CRM | Consultar deals perdidos do mês | READ |
+| CRM | Listar deals por estágio | READ |
+| CRM | Consultar deals perdidos do mês | READ |
 
 **Procedimento:**
 1. Mapear pipeline por estágio:
@@ -194,7 +194,7 @@
 **Ferramentas MCP:**
 | Ferramenta | Ação | Permissão |
 |-----------|------|-----------|
-| Clint CRM | Consultar clientes ativos e status | READ |
+| CRM | Consultar clientes ativos e status | READ |
 
 **Procedimento:**
 1. Atualizar health scores de todos os clientes ativos (framework HEART)

@@ -57,7 +57,7 @@ Antes de iniciar, confirme que os seguintes dados estão disponíveis:
 
 | Ferramenta | Ação | Permissão necessária |
 |-----------|------|---------------------|
-| [Ferramenta 1 — ex: Clint CRM] | [Ação — ex: listar deals ativos] | [READ / READ+WRITE] |
+| [Ferramenta 1 — ex: CRM] | [Ação — ex: listar deals ativos] | [READ / READ+WRITE] |
 | [Ferramenta 2 — ex: Google Drive] | [Ação — ex: buscar relatório financeiro] | [READ] |
 | [Ferramenta 3] | [Ação] | [Permissão] |
 

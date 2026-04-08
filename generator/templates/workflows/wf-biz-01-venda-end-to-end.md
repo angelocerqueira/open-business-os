@@ -28,7 +28,7 @@
 
 ## Pré-requisitos
 
-- Lead cadastrado no CRM (Clint) com dados mínimos: nome, empresa, cargo, telefone
+- Lead cadastrado no CRM (CRM) com dados mínimos: nome, empresa, cargo, telefone
 - Perfil ICP preenchido (tipo de estabelecimento, nº unidades, faturamento estimado)
 - Demo environment disponível e atualizado
 
@@ -47,8 +47,8 @@
 **Ferramentas MCP:**
 | Ferramenta | Ação | Permissão |
 |-----------|------|-----------|
-| Clint CRM | Criar/atualizar deal | READ+WRITE |
-| Clint CRM | Adicionar tags de qualificação | READ+WRITE |
+| CRM | Criar/atualizar deal | READ+WRITE |
+| CRM | Adicionar tags de qualificação | READ+WRITE |
 
 **Procedimento:**
 1. Preencher scorecard MEDDIC:
@@ -62,7 +62,7 @@
    - **A:** Avançar para demo imediatamente
    - **B:** Nutrir com caso de uso específico antes da demo
    - **C:** Mover para nurturing de longo prazo
-3. Atualizar deal no Clint com score e classificação
+3. Atualizar deal no CRM com score e classificação
 
 **Output esperado:**
 - Deal classificado no CRM (tag: A/B/C)
@@ -84,8 +84,8 @@
 **Ferramentas MCP:**
 | Ferramenta | Ação | Permissão |
 |-----------|------|-----------|
-| Clint CRM | Registrar reuniões e follow-ups | READ+WRITE |
-| Clint CRM | Atualizar estágio do deal | READ+WRITE |
+| CRM | Registrar reuniões e follow-ups | READ+WRITE |
+| CRM | Atualizar estágio do deal | READ+WRITE |
 
 **Procedimento:**
 
@@ -126,8 +126,8 @@
 **Ferramentas MCP:**
 | Ferramenta | Ação | Permissão |
 |-----------|------|-----------|
-| Clint CRM | Atualizar deal para Ganho ou Perda | READ+WRITE |
-| Clint CRM | Registrar motivo de perda | READ+WRITE |
+| CRM | Atualizar deal para Ganho ou Perda | READ+WRITE |
+| CRM | Registrar motivo de perda | READ+WRITE |
 
 **Procedimento — Fechamento Positivo:**
 1. Confirmar assinatura de contrato (mensal ou anual)
@@ -165,7 +165,7 @@
 **Ferramentas MCP:**
 | Ferramenta | Ação | Permissão |
 |-----------|------|-----------|
-| Clint CRM | Consultar dados do deal e contato | READ |
+| CRM | Consultar dados do deal e contato | READ |
 
 **Procedimento:**
 1. Receber briefing do @comercial: plano contratado, dores identificadas, expectativas do cliente, contatos internos (proprietário + operador da cozinha)

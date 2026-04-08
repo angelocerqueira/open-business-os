@@ -13,7 +13,7 @@
 | **Motivo** | Fechamento do Q1 2026 — revisar pipeline, avaliar se estamos no ritmo para bater as metas de crescimento |
 | **Agentes ativados** | @comercial, @financeiro, @orquestrador |
 | **Sessão anterior** | Não há registro formal anterior (primeira sessão documentada) |
-| **Dados consultados** | Clint CRM (pipeline), financeiro (MRR, custos), context.example.md |
+| **Dados consultados** | CRM (pipeline), financeiro (MRR, custos), context.example.md |
 
 ---
 
