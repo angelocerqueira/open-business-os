@@ -1,0 +1,158 @@
+id: wf-monthly-close
+name: Fechamento Financeiro Mensal
+version: "1.0"
+area: financeiro
+owner: cfo-chief
+cadencia: mensal
+duracao_estimada: "2-3 horas"
+ultima_atualizacao: "2026-04-08"
+
+description: |
+  Workflow de fechamento financeiro mensal da Nova Safra Digital.
+  Cobre coleta de dados, cálculo de métricas, comparação com metas,
+  geração de relatório e alerta de desvios críticos.
+  Execute sempre na primeira semana do mês referente ao mês anterior.
+
+inputs_necessarios:
+  - Extrato bancário do mês
+  - Relatório de novas assinaturas (CRM)
+  - Lista de cancelamentos (CRM ou CS)
+  - Faturas pagas de fornecedores (contabilidade)
+  - Dados de custo de infra (AWS, APIs)
+
+steps:
+
+  - id: step-1
+    nome: "Coletar Receita"
+    agente: cfo-chief
+    duracao: "30 min"
+    acoes:
+      - Levantar MRR inicial (clientes ativos × ticket)
+      - Calcular New MRR (novos clientes adquiridos × ticket)
+      - Calcular Expansion MRR (upgrades de plano)
+      - Calcular Churn MRR (cancelamentos × ticket)
+      - Calcular Contraction MRR (downgrades)
+      - Calcular MRR final: MRR inicial + New + Expansion − Churn − Contraction
+    outputs:
+      - MRR do mês (confirmado)
+      - Breakdown por componente (new/expansion/churn/contraction)
+      - ARR implícito (MRR × 12)
+    validacao: "MRR calculado bate com receita no extrato bancário (tolerância ±5%)"
+
+  - id: step-2
+    nome: "Calcular Métricas SaaS"
+    agente: damodaran
+    dependencias: [step-1]
+    duracao: "45 min"
+    acoes:
+      - Calcular churn rate mensal (clientes churned / clientes início do mês)
+      - Calcular Net Revenue Retention (NRR)
+      - Calcular CAC do mês por canal
+      - Calcular LTV atual com base no churn do mês
+      - Calcular LTV/CAC ratio
+      - Calcular Payback Period
+      - Calcular Margem Bruta (receita − custos variáveis)
+    outputs:
+      - Tabela de métricas SaaS do mês
+      - Comparação com benchmarks
+      - Flag de métricas fora do range saudável
+    validacao: "Todas as métricas calculadas com dados rastreáveis"
+
+  - id: step-3
+    nome: "Calcular Burn e Runway"
+    agente: cfo-chief
+    dependencias: [step-1]
+    duracao: "30 min"
+    acoes:
+      - Somar todos os custos do mês (categorias do context.md)
+      - Calcular burn líquido (custos − receita)
+      - Verificar saldo bancário atual
+      - Calcular runway: caixa / burn mensal
+      - Modelar cenário: com crescimento atual, quando chega ao break-even?
+    outputs:
+      - Burn líquido do mês
+      - Runway atualizado (em meses e data estimada)
+      - Projeção de break-even (data estimada)
+    validacao: |
+      Runway > 3 meses: continua operação normal
+      Runway 2-3 meses: escalar para @orquestrador imediatamente
+      Runway < 2 meses: alerta vermelho — plano de emergência
+
+  - id: step-4
+    nome: "Comparar com Metas"
+    agente: cfo-chief
+    dependencias: [step-2, step-3]
+    duracao: "20 min"
+    acoes:
+      - Comparar MRR com meta do mês (context.md seção OKRs)
+      - Comparar churn com meta (<5%)
+      - Comparar novos clientes adquiridos com meta
+      - Calcular variância absoluta e percentual para cada métrica
+      - Classificar variâncias como positivas / neutras / preocupantes
+    outputs:
+      - Tabela de desempenho vs. meta
+      - Lista de desvios (>10% da meta)
+    referencias:
+      - "Meta MRR Jun/2026: R$30.000"
+      - "Meta churn: <5%/mês"
+      - "Meta break-even: Set/2026"
+
+  - id: step-5
+    nome: "Gerar Relatório Financeiro"
+    agente: cfo-chief
+    dependencias: [step-4]
+    duracao: "30 min"
+    acoes:
+      - Preencher template de relatório financeiro (`templates/financial-report.md`)
+      - Incluir comparação mês atual vs. mês anterior
+      - Incluir projeção dos próximos 3 meses (base, otimista, pessimista)
+      - Incluir alertas e ações recomendadas
+    outputs:
+      - Relatório mensal preenchido
+      - Salvar em `state/sessions/YYYY-MM-financial-close.md`
+    template: "templates/financial-report.md"
+
+  - id: step-6
+    nome: "Alertar Desvios Críticos"
+    agente: cfo-chief
+    dependencias: [step-4, step-5]
+    duracao: "15 min"
+    condicional: "executar apenas se houver itens críticos"
+    criterios_alerta:
+      - "Runway < 6 meses → alerta imediato para founders"
+      - "Churn > 10% no mês → escalar para @customer-success"
+      - "MRR abaixo de 80% da meta → escalar para @comercial"
+      - "Burn cresceu > 20% sem justificativa → investigar custos"
+      - "Novo cliente churned dentro dos primeiros 3 meses → flag para @customer-success"
+    acoes:
+      - Documentar cada alerta com dados específicos
+      - Recomendar ação corretiva para cada alerta
+      - Escalar conforme protocolo
+    outputs:
+      - Lista de alertas com ações recomendadas
+      - Escalações necessárias documentadas
+
+outputs_finais:
+  - Relatório financeiro mensal (preenchido e salvo)
+  - Tabela de métricas atualizada
+  - Lista de alertas e escalações
+  - Atualização do current-state.md com novos números
+
+escalacoes:
+  - trigger: "Runway < 6 meses"
+    destino: "@orquestrador"
+    urgencia: "imediata"
+  - trigger: "Churn > 10%"
+    destino: "@customer-success"
+    urgencia: "alta"
+  - trigger: "MRR < 80% da meta"
+    destino: "@comercial"
+    urgencia: "alta"
+  - trigger: "Decisão de captação ou corte estrutural de custos"
+    destino: "Advisory Board"
+    urgencia: "planejada"
+
+notas:
+  - "Este workflow assume que o contexto.md está atualizado com dados do mês"
+  - "Se dados não estiverem disponíveis, documentar o gap antes de prosseguir"
+  - "A precisão dos cálculos depende da qualidade dos inputs — garbage in, garbage out"
