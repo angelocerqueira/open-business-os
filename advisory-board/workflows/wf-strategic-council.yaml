@@ -1,0 +1,152 @@
+name: WF-AB-01 — Strategic Council
+version: "1.0"
+owner: "@advisory-board"
+trigger: "Decisão Type 1 identificada — porta de mão única"
+goal: "Decisão tomada com qualidade de processo, riscos mapeados e documentação formal"
+formato: "Strategic Council"
+
+---
+
+etapas:
+
+  - id: "1"
+    nome: "Classificar a Decisão"
+    responsavel: "Strategic Advisor"
+    duracao_estimada: "10 minutos"
+    acoes:
+      - Enunciar a decisão com precisão (verbo de ação + contexto)
+      - Aplicar teste de reversibilidade
+      - Confirmar classificação como Type 1
+      - Identificar urgência: quanto tempo temos para decidir?
+      - Confirmar com o founder antes de avançar
+    entregavel: "Decisão classificada como Type 1 com justificativa documentada"
+    output_formato: |
+      CLASSIFICAÇÃO: Type 1 — irreversível
+      Decisão: [enunciado preciso]
+      Por que Type 1: [razão]
+      Deadline para decidir: [data]
+      Owner: [nome]
+
+  - id: "2"
+    nome: "Mapear Alternativas"
+    responsavel: "Strategic Advisor + Founder"
+    duracao_estimada: "15 minutos"
+    acoes:
+      - Listar todas as alternativas consideradas (mínimo 3, incluindo status quo)
+      - Para cada alternativa estimar custo, upside e risco principais
+      - Confirmar que "não fazer nada" foi honestamente avaliado
+    entregavel: "Tabela de alternativas com avaliação preliminar"
+
+  - id: "3"
+    nome: "Selecionar Conselheiros"
+    responsavel: "Strategic Advisor"
+    duracao_estimada: "5 minutos"
+    acoes:
+      - Identificar perspectivas mais críticas para esta decisão
+      - Selecionar 3-5 conselheiros por perspectiva relevante
+      - Garantir que há ao menos uma perspectiva crítica/adversarial (quem vai questionar)
+    criterio_selecao:
+      - "Decisão envolve estratégia e posicionamento → Drucker"
+      - "Decisão envolve pessoas, cultura, decisões difíceis → Horowitz"
+      - "Ver ARCHITECTURE.md para outros conselheiros quando expandido"
+    entregavel: "Lista de conselheiros convocados com perspectiva de cada um"
+
+  - id: "4"
+    nome: "Análises Individuais dos Conselheiros"
+    responsavel: "Cada conselheiro convocado"
+    duracao_estimada: "20-30 minutos (paralelo)"
+    acoes:
+      - Cada conselheiro analisa a decisão independentemente
+      - Formato obrigatório por conselheiro: posição + argumento + risco principal + condição necessária
+      - Nenhum conselheiro deve ver a análise dos outros antes de terminar a sua
+    entregavel: "Análise individual de cada conselheiro no formato padronizado"
+    nota: "Independência nas análises é crítica. Viés de ancoragem é o maior inimigo do conselho."
+
+  - id: "5"
+    nome: "Identificar Convergências e Tensões"
+    responsavel: "Strategic Advisor"
+    duracao_estimada: "10 minutos"
+    acoes:
+      - Comparar todas as análises lado a lado
+      - Identificar pontos de consenso entre conselheiros
+      - Identificar divergências e seus motivos (dados diferentes? valores diferentes? frames diferentes?)
+      - Preparar as tensões para debate
+    entregavel: "Mapa de convergências e tensões"
+
+  - id: "6"
+    nome: "Debate das Tensões"
+    responsavel: "Strategic Advisor (facilita)"
+    duracao_estimada: "15 minutos"
+    acoes:
+      - Para cada tensão identificada: apresentar os argumentos opostos
+      - Aprofundar o argumento mais forte de cada lado (não o mais fácil de defender)
+      - Identificar qual perspectiva tem o argumento mais robusto para este contexto específico
+      - Resolver ou aceitar a tensão como um trade-off consciente
+    nota: "Se a tensão não pode ser resolvida, ela vira um risco explícito na decisão final."
+
+  - id: "7"
+    nome: "Síntese e Recomendação"
+    responsavel: "Strategic Advisor"
+    duracao_estimada: "10 minutos"
+    acoes:
+      - Consolidar análises em recomendação clara
+      - Definir condições necessárias para a decisão funcionar
+      - Documentar riscos aceitos conscientemente
+      - Propor critérios de sucesso e data de revisão
+    entregavel: "Síntese estratégica no formato padronizado"
+    output_formato: |
+      SÍNTESE STRATEGIC COUNCIL: [tema]
+      DECISÃO RECOMENDADA: [opção]
+      CONSENSO DO CONSELHO: [em que houve acordo]
+      TENSÃO PRINCIPAL: [onde divergiram e por quê]
+      FUNDAMENTO: [argumento central em 2-3 linhas]
+      RISCOS ACEITOS: [lista]
+      CONDIÇÕES NECESSÁRIAS: [o que precisa ser verdade]
+      CRITÉRIOS DE SUCESSO: [como saber se funcionou]
+      DATA DE REVISÃO: [data — máximo 90 dias]
+
+  - id: "8"
+    nome: "Decisão do Founder"
+    responsavel: "Founder"
+    duracao_estimada: "variável"
+    acoes:
+      - Revisar síntese do conselho
+      - O conselho informa — a decisão é do founder
+      - Documentar decisão final (pode divergir da recomendação do conselho)
+      - Se divergir da recomendação, documentar o motivo
+    nota: "O Advisory Board nunca toma a decisão. Sua função é garantir que o processo foi robusto."
+
+  - id: "9"
+    nome: "Documentar e Arquivar"
+    responsavel: "Strategic Advisor"
+    duracao_estimada: "10 minutos"
+    acoes:
+      - Preencher decision-brief completo
+      - Arquivar em /decisions/YYYY-MM-DD-[tema].md
+      - Executar checklist de qualidade de decisão (checklist-decision-quality.md)
+      - Agendar revisão no calendário
+    entregavel: "Decision brief arquivado + revisão agendada"
+    template_ref: "templates/decision-brief.md"
+    checklist_ref: "checklists/checklist-decision-quality.md"
+
+---
+
+metricas_de_processo:
+  - "Tempo total do Strategic Council: <90 minutos"
+  - "Número de perspectivas consideradas: ≥3"
+  - "Alternativas avaliadas: ≥3 (incluindo status quo)"
+  - "Checklist de qualidade: 8/8 itens aprovados"
+
+criterios_de_qualidade:
+  - "Decisão classificada antes de qualquer análise"
+  - "Análises individuais feitas de forma independente (sem viés de ancoragem)"
+  - "Tensões identificadas e debatidas (não ignoradas)"
+  - "Decisão final documentada com data de revisão"
+
+referencias:
+  - "config/strategic-advisor.md"
+  - "advisors/peter-drucker.md"
+  - "advisors/ben-horowitz.md"
+  - "frameworks/type1-type2-decisions.md"
+  - "checklists/checklist-decision-quality.md"
+  - "templates/decision-brief.md"
