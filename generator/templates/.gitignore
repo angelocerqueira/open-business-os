@@ -1,0 +1,25 @@
+# Secrets & credentials
+.mcp.json
+.env
+.env.*
+*.key
+*.pem
+
+# Node
+node_modules/
+dist/
+*.tgz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code cache
+.claude/
+*.~lock*

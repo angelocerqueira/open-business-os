@@ -1,0 +1,134 @@
+name: WF-CS-01 — Onboarding de Novo Cliente
+version: "1.0"
+owner: "@customer-success"
+trigger: "Novo contrato assinado"
+goal: "Cliente em go-live em até 5 dias, health score verde em 30 dias"
+north_star: "Time-to-First-Value ≤ 5 dias"
+
+---
+
+etapas:
+
+  - id: "1"
+    nome: "Kickoff Prep"
+    prazo: "Dia 0 (mesmo dia da assinatura)"
+    owner: "CS"
+    acoes:
+      - Criar acesso do cliente no sistema
+      - Enviar e-mail de boas-vindas com link de acesso e agenda do onboarding
+      - Agendar kickoff para Dia 1 (máximo)
+      - Coletar via formulário: cardápio atual, fornecedores principais, integrações de delivery ativas
+      - Documentar Desired Outcome do cliente (o que ele quer alcançar em 30/60/90 dias)
+    entregavel: "Acesso criado + kickoff agendado + dados coletados"
+    checklist_ref: "checklists/checklist-onboarding.md (seção Pré-Onboarding)"
+
+  - id: "2"
+    nome: "Kickoff e Configuração Base"
+    prazo: "Dia 1"
+    owner: "CS"
+    duracao_estimada: "60 minutos"
+    acoes:
+      - Conduzir reunião de kickoff com cliente e responsável operacional
+      - Importar cardápio (ou iniciar digitação assistida)
+      - Configurar integrações de delivery (iFood, Rappi, 99Food)
+      - Testar fluxo básico: pedido entra → estoque abate
+    entregavel: "Cardápio importado + integrações ativas + primeiro pedido de teste processado"
+    bloqueio: "Se responsável operacional não participou → reagendar antes de avançar"
+
+  - id: "3"
+    nome: "Estoque e Fornecedores"
+    prazo: "Dia 2"
+    owner: "CS + Cliente"
+    duracao_estimada: "45 minutos (assistida)"
+    acoes:
+      - Inserir estoque inicial das categorias principais (ao menos 80% dos itens)
+      - Cadastrar ao menos 3 fornecedores principais
+      - Simular pedido de reposição de estoque
+      - Validar alertas de ruptura configurados
+    entregavel: "Estoque inicial registrado + fornecedores cadastrados"
+
+  - id: "4"
+    nome: "Treinamento da Equipe"
+    prazo: "Dia 3"
+    owner: "CS"
+    duracao_estimada: "60 minutos"
+    acoes:
+      - Sessão de treinamento focada no responsável operacional
+      - Cobrir: inserção de pedidos, consulta de estoque, emissão de relatórios básicos
+      - Teste de autonomia: responsável executa tarefas sem auxílio do CS
+      - Documentar dúvidas e responder antes do Dia 4
+    entregavel: "Responsável operacional autônomo nas funções básicas"
+    criterio_aprovacao: "Responsável consegue inserir pedido e emitir relatório de CMV sem ajuda"
+
+  - id: "5"
+    nome: "Go-Live"
+    prazo: "Dia 4"
+    owner: "Cliente (CS disponível)"
+    acoes:
+      - Cliente opera o sistema com pedidos reais (não simulados)
+      - CS disponível via WhatsApp/chat para dúvidas rápidas
+      - Monitorar se os primeiros pedidos foram processados
+      - Registrar quaisquer erros ou fricções encontrados
+    entregavel: "Primeiros pedidos reais processados pela plataforma"
+    alerta: "Se sem pedidos reais até fim do Dia 4 → contato imediato com cliente"
+
+  - id: "6"
+    nome: "Primeiro Valor (First Value)"
+    prazo: "Dia 5"
+    owner: "CS"
+    duracao_estimada: "30 minutos"
+    acoes:
+      - Auxiliar cliente a gerar o primeiro relatório de CMV ou controle de estoque
+      - Conectar o relatório ao Desired Outcome: "Aqui está o desperdício da sua semana"
+      - Reunião de check-in pós go-live (30 min): como foi, próximos passos, dúvidas
+      - Iniciar cálculo do health score inicial
+    entregavel: "Primeiro relatório de valor gerado + check-in realizado"
+
+  - id: "7"
+    nome: "Review 30 Dias"
+    prazo: "Dia 30 (após go-live)"
+    owner: "CS"
+    duracao_estimada: "45 minutos"
+    acoes:
+      - Reunião de revisão: uso do sistema nos primeiros 30 dias
+      - Revisar progresso em direção ao Desired Outcome
+      - Calcular e registrar health score oficial (meta: verde ≥75)
+      - Coletar NPS (primeira coleta formal)
+      - Se health verde: abrir conversa sobre {{produto_secundario}} como próximo passo
+      - Se health amarelo/vermelho: acionar playbook de intervenção
+    entregavel: "Health score registrado + NPS coletado + próximos passos definidos"
+
+  - id: "8"
+    nome: "Sucesso Contínuo"
+    prazo: "Recorrente (mensal)"
+    owner: "CS"
+    acoes:
+      - Atualizar health score mensalmente
+      - Check-in proativo (não esperar cliente contatar)
+      - Monitorar alertas: sem login há >7 dias, tickets crescendo, adimplência
+      - QBR trimestral para clientes com ticket ≥R${{ticket_medio}}/mês
+      - Busca ativa de oportunidades de expansão ({{produto_secundario}}, plano Multi-Unidade)
+    entregavel: "Health score atualizado + próximos passos documentados por cliente"
+    template_ref: "templates/qbr-template.md"
+
+---
+
+metricas_de_sucesso:
+  - "Time-to-First-Value ≤ 5 dias (meta: 3 dias)"
+  - "Health score verde (≥75) em 30 dias"
+  - "NPS ≥7 na coleta de 30 dias"
+  - "Zero churns nos primeiros 90 dias"
+
+sinais_de_alerta:
+  - sinal: "Cliente não respondeu em 48h após assinatura"
+    acao: "Ligação imediata (não e-mail)"
+  - sinal: "Sem go-live em 5 dias"
+    acao: "Escalação para CS Strategist + reunião de diagnóstico"
+  - sinal: "Health score <50 em 30 dias"
+    acao: "Playbook de intervenção + envolvimento do founder"
+
+referencias:
+  - "checklists/checklist-onboarding.md"
+  - "agents/lincoln-murphy.md"
+  - "frameworks/heart-framework.md"
+  - "templates/qbr-template.md"

@@ -1,0 +1,21 @@
+{
+  "name": "create-business-os",
+  "version": "1.0.0",
+  "description": "Gere um Business OS completo para sua empresa com agentes IA especializados",
+  "bin": {
+    "create-business-os": "./bin/cli.js"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": ["business-os", "ai-agents", "claude", "management", "saas"],
+  "author": "Ângelo Cerqueira",
+  "license": "CC-BY-SA-4.0",
+  "dependencies": {
+    "prompts": "^2.4.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
