@@ -1,0 +1,114 @@
+id: wf-outbound-cadence
+name: "Cadência de Prospecção Outbound"
+version: "1.0"
+type: recurring
+description: >
+  Sequência multi-touch para prospecção outbound de restaurantes e redes.
+  Baseado na metodologia Dream 100 do Chet Holmes — persistência disciplinada,
+  cada toque agrega valor (não é apenas "follow-up").
+
+trigger:
+  condition: "Lead classificado como A ou B no ICP scoring (score >=50)"
+  source: "task-qualify-lead.md → classificação A ou B"
+
+stages:
+  - id: stage_1_research
+    name: "Pesquisa e Preparação"
+    agent: "agents/chet-holmes.md"
+    duration: "30 minutos"
+    actions:
+      - "Pesquisar Instagram, iFood, Rappi e Google do prospect"
+      - "Identificar sinal de dor visível (cardápio inconsistente, reviews negativos, múltiplas plataformas desalinhadas)"
+      - "Confirmar nome e perfil do decisor no LinkedIn"
+      - "Selecionar dado educativo de abertura relevante para o perfil"
+      - "Registrar lead no CRM com tags: dream100 ou pipeline-ativo"
+
+  - id: stage_2_first_touch
+    name: "Primeiro Toque — Educativo"
+    agent: "config/sales-chief.md"
+    delay: "0 dias após stage_1"
+    channel: "WhatsApp ou LinkedIn (preferência do prospect)"
+    actions:
+      - "Enviar mensagem com gancho educativo baseado na dor identificada na pesquisa"
+      - "NÃO mencionar produto no primeiro toque"
+      - "Objetivo: iniciar conversa, não agendar demo"
+      - "Registrar toque no CRM com data e canal"
+    message_template: >
+      Olá [Nome], tudo bem?
+
+      Vi que vocês têm [N] unidades — parabéns pela expansão.
+      Estou pesquisando como redes no seu estágio estão resolvendo [dor identificada].
+
+      Vi um dado recente que pode ser útil: [dado educativo].
+
+      Você lidou com algo parecido? Posso compartilhar como outros estão resolvendo.
+
+  - id: stage_3_follow_up_1
+    name: "Follow-up 1 — Case Study"
+    agent: "config/sales-chief.md"
+    delay: "4 dias após stage_2 (se sem resposta)"
+    channel: "E-mail"
+    actions:
+      - "Enviar case study ou exemplo de resultado de restaurante similar"
+      - "Perguntar sobre uma dor específica identificada na pesquisa"
+      - "Não enviar proposta ainda"
+      - "Registrar toque no CRM"
+    message_template: >
+      Assunto: Como [Restaurante Similar] resolveu [dor]
+
+      [Nome], semana passada te mandei um dado sobre [tema].
+
+      Pensei em você quando li esse resultado de uma rede similar:
+      [case study em 2-3 linhas].
+
+      A situação deles com [problema específico] era bem parecida com o que
+      imagino que vocês enfrentam com [N] unidades.
+
+      Vale 15 minutos para eu te contar como fizeram?
+
+  - id: stage_4_follow_up_2
+    name: "Follow-up 2 — Pergunta Direta"
+    agent: "config/sales-chief.md"
+    delay: "5 dias após stage_3 (se sem resposta)"
+    channel: "WhatsApp ou ligação"
+    actions:
+      - "Mensagem curta e direta — sem pitch longo"
+      - "Perguntar sobre interesse ou timing"
+      - "Se ligação: objetivo é identificar se há interesse real ou desqualificar"
+      - "Registrar no CRM: aberto / não interessado / timing futuro"
+    message_template: >
+      [Nome], tentei falar com você duas vezes sobre [dor específica].
+
+      Ou não é prioridade agora, ou não faz sentido para o momento de vocês —
+      e tudo bem se for esse o caso.
+
+      Me fala só isso: faz sentido ter uma conversa rápida agora,
+      ou devo voltar em [mês futuro]?
+
+  - id: stage_5_qualify_or_nurture
+    name: "Decisão: Qualificar ou Nurturar"
+    agent: "config/sales-chief.md + agents/chet-holmes.md"
+    delay: "Após stage_4"
+    actions:
+      - action: "SE respondeu positivamente"
+        next: "Agendar discovery call → usar checklist-discovery.md"
+      - action: "SE pediu prazo futuro"
+        next: "Criar lembrete no CRM para data indicada. Continuar com 1 toque educativo/mês até lá."
+      - action: "SE não respondeu após 3 toques"
+        next: "Mover para nurturing passivo. Adicionar tag 'sem-resposta-cadencia-1'. Reativar em 60 dias."
+      - action: "SE disse não"
+        next: "Registrar motivo no CRM. Avaliar se é desqualificação permanente ou timing."
+
+metrics:
+  targets:
+    taxa_resposta_cadencia: ">= 25%"
+    taxa_agendamento_discovery: ">= 12%"
+    taxa_conversao_cadencia_para_cliente: ">= 8%"
+    tempo_medio_resposta_primeiro_toque: "<= 3 dias"
+  monitoramento: "Revisar métricas semanalmente no CRM. Ajustar templates se taxa de resposta < 15%."
+
+notas:
+  - "Nunca pular para proposta sem discovery call completa"
+  - "Cada toque deve agregar informação nova — não é apenas 'oi, você viu meu e-mail?'"
+  - "Chet Holmes: a maioria das empresas desiste no 3° toque. Os melhores deals fecham entre o 5° e 8° toque."
+  - "Se prospect pede demo antes da discovery call: fazer uma qualificação mínima (5 minutos) antes de aceitar"
