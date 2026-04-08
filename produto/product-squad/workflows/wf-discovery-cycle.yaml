@@ -1,0 +1,172 @@
+id: wf-discovery-cycle
+name: Ciclo Semanal de Discovery
+version: "1.0"
+owner: "@produto / Teresa Torres"
+cadencia: semanal
+duracao_estimada: "3-4 horas distribuídas ao longo da semana"
+principio: "Discovery contínuo não é um evento — é um hábito semanal."
+
+descricao: >
+  Workflow semanal de discovery contínuo para a Nova Safra Digital.
+  Garante que o time de produto tenha ao menos 2-3 conversas com clientes por semana,
+  mantenha o OST atualizado e tome decisões baseadas em evidências reais.
+
+pre_requisitos:
+  - outcome_definido: true
+  - ost_template_preenchido: true
+  - lista_de_entrevistados_disponivel: true
+  - checklist_discovery_revisado: true
+
+---
+
+steps:
+
+  - id: step-1
+    nome: Definir o outcome da semana
+    owner: Product Strategist
+    quando: Segunda-feira — manhã (30 min)
+    descricao: >
+      Revisar o OST atual e confirmar qual outcome está sendo perseguido esta semana.
+      Se o outcome mudou, atualizar antes de continuar.
+    acoes:
+      - Abrir `templates/opportunity-solution-tree.md`
+      - Confirmar: "Qual outcome estamos trabalhando esta semana?"
+      - Identificar: "Quais oportunidades ainda têm gaps de conhecimento?"
+      - Selecionar: "Com quem precisamos falar para preencher esses gaps?"
+    output: Lista de 2-3 entrevistados para a semana + foco de cada conversa
+    criterio_de_conclusao: "Outcome confirmado, entrevistados identificados, agendamento iniciado"
+
+  - id: step-2
+    nome: Agendar e conduzir entrevistas
+    owner: Product Manager / CPO
+    quando: Terça a Quinta-feira (45-60 min por entrevista)
+    descricao: >
+      Conduzir 2-3 entrevistas de discovery. Foco em comportamento passado,
+      não em opinião sobre soluções futuras.
+    perfis_prioritarios_nova_safra:
+      - "Clientes com onboarding recente (primeiras 2 semanas de uso)"
+      - "Clientes que cancelaram (churned nos últimos 3 meses)"
+      - "Usuários beta do Menu IA (3 clientes atuais)"
+      - "Prospects que não fecharam (last 30 dias)"
+      - "Clientes ativos com alto engajamento semanal"
+    roteiro_base:
+      abertura: >
+        "Muito obrigado pelo seu tempo. Não vou te mostrar nenhuma feature nova hoje —
+        quero entender como você trabalha. Pode ser?"
+      perguntas_nucleares:
+        - "Me conta como você gerencia [área do produto] hoje, do início ao fim."
+        - "Qual a parte mais frustrante desse processo?"
+        - "Me conta a última vez que esse problema aconteceu. O que você fez?"
+        - "O que você faria se não tivesse [solução atual]?"
+        - "Se você pudesse mudar uma coisa no jeito que você trabalha com isso, o que seria?"
+      encerramento: >
+        "Tem alguém do seu time, ou outro restaurante que você conhece,
+        que eu deveria conversar sobre isso?"
+    regras:
+      - "NUNCA perguntar 'você usaria X?'"
+      - "NUNCA apresentar sua solução antes de escutar o problema completo"
+      - "Gravar com permissão ou anotar em tempo real"
+      - "Silêncio é permitido — não preencha com sugestões"
+    output: Notas de entrevista com oportunidades extraídas no formato padrão
+
+  - id: step-3
+    nome: Extrair oportunidades das entrevistas
+    owner: Teresa Torres (agente)
+    quando: Após cada entrevista (30 min)
+    descricao: >
+      Processar as notas de cada entrevista e extrair oportunidades no formato padronizado.
+      Atualizar o OST com novos dados.
+    formato_de_oportunidade: |
+      OPORTUNIDADE: [necessidade, dor ou desejo identificado]
+      FONTE: [perfil do entrevistado]
+      FREQUÊNCIA: [todos / maioria / alguns / raramente]
+      INTENSIDADE: [Alta / Média / Baixa] — [justificativa]
+      CITAÇÃO REAL: "[frase literal do entrevistado]"
+    acoes:
+      - Extrair 2-5 oportunidades por entrevista
+      - Verificar se a oportunidade já existe no OST (pode ser confirmação ou refinamento)
+      - Se nova, adicionar ao OST
+      - Se já existia, atualizar frequência e intensidade
+    output: OST atualizado com novas oportunidades ou confirmações
+
+  - id: step-4
+    nome: Atualizar o OST
+    owner: Product Strategist + Teresa Torres
+    quando: Sexta-feira — manhã (45 min)
+    descricao: >
+      Sessão semanal de atualização e revisão do OST. Consolidar aprendizados
+      das entrevistas da semana. Identificar se alguma oportunidade deve ser
+      reclassificada em prioridade.
+    acoes:
+      - Revisar todas as oportunidades adicionadas na semana
+      - Comparar com oportunidades anteriores — alguma se confirmou mais? Alguma foi refutada?
+      - Reclassificar prioridades se necessário
+      - Identificar: "Qual oportunidade tem evidência suficiente para partir para solução?"
+    criterio_para_partir_para_solucao: >
+      Ao menos 3 entrevistados diferentes mencionaram a mesma oportunidade com
+      intensidade Alta ou foram observados com o mesmo problema.
+    output: OST revisado com prioridades atualizadas
+
+  - id: step-5
+    nome: Desenhar experimentos para oportunidades maduras
+    owner: Product Strategist + Teresa Torres
+    quando: Sexta-feira — tarde (60 min)
+    descricao: >
+      Para cada oportunidade com evidência suficiente, desenhar o menor experimento
+      possível antes de partir para desenvolvimento.
+    formato_de_experimento: |
+      HIPÓTESE: "Acreditamos que [solução] vai [outcome] para [cliente], porque [razão]."
+      EXPERIMENTO: [o que vamos fazer — mockup, wizard of oz, teste A/B, entrevista com protótipo]
+      CRITÉRIO DE VALIDAÇÃO: "Se X% [fizer comportamento Y], a hipótese é confirmada."
+      DURAÇÃO: [máximo 1 semana]
+      CUSTO SE ERRADO: [o que perdemos se o experimento falhar]
+    acoes:
+      - Selecionar top 1-2 oportunidades para experimentar
+      - Documentar hipótese explícita
+      - Desenhar experimento mínimo viável
+      - Definir critério claro de aprovação
+    output: Plano de experimento documentado, pronto para executar na semana seguinte
+
+  - id: step-6
+    nome: Executar e aprender
+    owner: Time de produto
+    quando: Semana seguinte (duração variável)
+    descricao: >
+      Executar o experimento desenhado. Coletar dados. Avaliar resultado contra
+      critério de validação.
+    resultado_possivel_aprovado: >
+      Critério atingido → Oportunidade confirmada → Partir para design e desenvolvimento
+    resultado_possivel_reprovado: >
+      Critério não atingido → Revisitar o espaço de oportunidades →
+      A hipótese estava errada, não o esforço. Documentar aprendizado e continuar.
+    resultado_possivel_inconclusivo: >
+      Dados insuficientes → Refinar o experimento ou aumentar o N de participantes
+    output: Decisão documentada (construir / não construir / aprender mais)
+
+---
+
+metricas_do_ciclo:
+  cadencia_de_entrevistas:
+    meta: "2-3 entrevistas por semana"
+    minimo_aceitavel: "1 entrevista por semana"
+    sinal_de_problema: "0 entrevistas por 2 semanas seguidas → discovery parou"
+  ost_atualizado:
+    meta: "Atualizado toda sexta-feira"
+    minimo_aceitavel: "Atualizado a cada 2 semanas"
+  hipoteses_em_teste:
+    meta: "Ao menos 1 experimento ativo a cada 2 semanas"
+    sinal_de_problema: "Time só constrói, nunca testa hipóteses de baixo custo"
+
+sinais_de_alerta:
+  - "Mais de 2 semanas sem entrevistas com clientes → retomar imediatamente"
+  - "Roadmap crescendo sem novas entrevistas → suspeitar de HiPPO (Highest Paid Person's Opinion)"
+  - "Experimentos nunca reprovam hipóteses → as perguntas estão tendenciosas"
+  - "OST não foi atualizado há mais de 3 semanas → ciclo quebrou"
+
+escalacoes:
+  - condicao: "Oportunidade de produto exige mudança de pricing ou planos"
+    escalacao: "⚡ ESCALAÇÃO: @financeiro sobre [tema]"
+  - condicao: "Oportunidade identificada exige mudança no onboarding de clientes existentes"
+    escalacao: "⚡ ESCALAÇÃO: @customer-success sobre [tema]"
+  - condicao: "Experimento revelou problema de posicionamento ou mensagem"
+    escalacao: "⚡ ESCALAÇÃO: @marketing sobre [tema]"
