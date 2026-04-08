@@ -1,0 +1,127 @@
+id: WF-COPY-001
+name: Copy Production — Brief to Publish
+version: "1.0"
+description: >
+  Fluxo completo de produção de copy desde o brief até a publicação.
+  Cobre qualquer tipo de ativo: landing page, email, anúncio, proposta.
+  Owner: Copy Chief. Especialista primário: Gary Halbert.
+
+trigger:
+  - "Pedido de copy novo (landing page, email, anúncio, proposta)"
+  - "Revisão de copy existente"
+  - "Comando *landing*, *email*, *headline* ou *copy-review*"
+
+roles:
+  - copy_chief: "Orquestra o fluxo, aplica checklist, entrega final"
+  - gary_halbert: "Escreve o copy de resposta direta"
+  - marketing_owner: "Aprova brief e copy final"
+
+steps:
+  - id: "1"
+    name: "BRIEF"
+    owner: "marketing_owner + copy_chief"
+    duration_estimate: "20-30 min"
+    actions:
+      - "Coletar: produto, audiência, canal, objetivo, tom, prova disponível"
+      - "Confirmar nível de consciência do leitor (não sabe problema / sabe / busca solução / conhece produto)"
+      - "Confirmar qual é a ÚNICA ação desejada do leitor"
+      - "Definir prazo de entrega"
+    output: "Brief preenchido e aprovado"
+    gate: "Brief incompleto → não avança. Perguntar os itens faltantes."
+
+  - id: "2"
+    name: "PESQUISA"
+    owner: "gary_halbert"
+    duration_estimate: "30-60 min"
+    actions:
+      - "Ler seção de ICP, Posicionamento e Canais do context.md"
+      - "Mapear top 3 dores em linguagem do cliente"
+      - "Mapear top 3 objeções antes da compra"
+      - "Identificar o hook: ângulo único para este copy"
+      - "Revisar depoimentos e dados de resultado disponíveis"
+    output: "Parágrafo de pesquisa com: dores + objeções + hook + promessa principal"
+    tools:
+      - "context.md (ICP, posicionamento, métricas)"
+      - "Cases de clientes disponíveis"
+
+  - id: "3"
+    name: "RASCUNHO"
+    owner: "gary_halbert"
+    duration_estimate: "60-120 min"
+    actions:
+      - "Escrever headline (mínimo 3 variações)"
+      - "Escrever lead (primeiras 3-5 linhas — o mais importante)"
+      - "Escrever corpo completo seguindo estrutura do brief"
+      - "Escrever CTA com contexto (o que acontece após clicar)"
+      - "Incluir prova social (depoimento ou dado real)"
+    output: "Rascunho completo do copy"
+    reference_files:
+      - "templates/landing-page-template.md (para landing pages)"
+      - "frameworks/aida-framework.md (estrutura base)"
+
+  - id: "4"
+    name: "REVISÃO"
+    owner: "copy_chief"
+    duration_estimate: "20-30 min"
+    actions:
+      - "Executar checklist-copy-review.md (12 itens)"
+      - "Documentar itens que passaram e itens que falharam"
+      - "Anotar sugestões específicas de melhoria por item"
+    output: "Checklist preenchido com resultado (X/12 aprovados)"
+    gate: "Se qualquer item ❌ → retorna para Etapa 5 (iteração). Não entrega com item reprovado."
+
+  - id: "5"
+    name: "ITERAÇÃO"
+    owner: "gary_halbert"
+    duration_estimate: "20-40 min"
+    actions:
+      - "Corrigir cada ponto que falhou no checklist"
+      - "Re-executar checklist nos itens corrigidos"
+      - "Mínimo 1 rodada de iteração após o primeiro rascunho"
+    output: "Copy revisado — todos os 12 itens aprovados"
+    gate: "Se ainda houver item ❌ → mais 1 rodada. Máximo 3 rodadas antes de escalar."
+
+  - id: "6"
+    name: "APROVAÇÃO"
+    owner: "marketing_owner"
+    duration_estimate: "15-20 min"
+    actions:
+      - "Marketing owner revisa o copy final"
+      - "Verifica alinhamento com brand voice e posicionamento"
+      - "Aprova ou solicita ajuste pontual com feedback específico"
+    output: "Copy aprovado ou feedback de ajuste"
+    note: "Ajuste de aprovação não reinicia o fluxo — apenas patch pontual"
+
+  - id: "7"
+    name: "PUBLICAÇÃO"
+    owner: "marketing_owner"
+    duration_estimate: "30-60 min"
+    actions:
+      - "Publicar copy no canal definido"
+      - "Configurar teste A/B das variações de headline (se aplicável)"
+      - "Definir data de revisão de performance (padrão: 14 dias)"
+      - "Registrar copy publicado com data e métricas baseline"
+    output: "Copy publicado + A/B test configurado + data de revisão agendada"
+
+  - id: "8"
+    name: "MEDIÇÃO"
+    owner: "marketing_owner"
+    trigger: "14 dias após publicação"
+    duration_estimate: "20 min"
+    actions:
+      - "Coletar métricas: conversão, CTR, open rate (conforme canal)"
+      - "Comparar com benchmark do setor (checklist ARCHITECTURE.md)"
+      - "Se conversão abaixo do benchmark → nova rodada de copy ou teste"
+    output: "Relatório de performance + decisão de otimizar ou manter"
+
+error_handling:
+  brief_incompleto: "Não avança para pesquisa. Solicita informações faltantes."
+  checklist_reprovado_3x: "Escala para @marketing com diagnóstico do problema"
+  prazo_impossivel: "Negocia escopo — reduz seções, não reduz qualidade"
+  sem_prova_social: "Entrega copy com placeholder de depoimento + flag para marketing coletar antes de publicar"
+
+success_criteria:
+  - "Todos os 12 itens do checklist aprovados"
+  - "3+ variações de headline disponíveis para teste"
+  - "Marketing owner aprovou"
+  - "Taxa de conversão dentro do benchmark em 14 dias"

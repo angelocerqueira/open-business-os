@@ -1,0 +1,163 @@
+id: WF-CONTENT-001
+name: Content Production — Ideation to Repurpose
+version: "1.0"
+description: >
+  Fluxo completo de produção de conteúdo desde a ideação até o repurposing.
+  Cobre qualquer formato de conteúdo orgânico: post LinkedIn, carrossel,
+  email, artigo de blog, reels.
+  Owner: Content Strategist. Especialista primário: Alex Hormozi.
+
+trigger:
+  - "Início do mês — criação do calendário editorial"
+  - "Semana de produção — execução do calendário"
+  - "Pedido de conteúdo ad-hoc (sem calendário)"
+  - "Comando *content*, *hook*, *calendar*, *repurpose* ou *audit*"
+
+roles:
+  - content_strategist: "Define estratégia, aprova briefs e resultados, monitora métricas"
+  - alex_hormozi: "Cria conteúdo com foco em conversão, gera hooks, faz repurposing"
+  - content_creator: "Executa a produção — escreve, grava, edita"
+  - marketing_owner: "Aprova antes da publicação, publica no canal"
+
+steps:
+  - id: "1"
+    name: "IDEAÇÃO"
+    owner: "content_strategist"
+    frequency: "1x por semana (ou por sessão de planejamento)"
+    duration_estimate: "20-30 min"
+    actions:
+      - "Revisar perguntas recebidas em vendas e CS nos últimos 7 dias"
+      - "Revisar conteúdo de concorrentes e criadores de referência"
+      - "Verificar tendências do setor (foodservice, gestão, tecnologia)"
+      - "Checar quais posts performaram acima da média nos últimos 30 dias"
+      - "Listar 10 ideias de tema — sem filtro, apenas quantidade"
+    output: "Lista de 10 ideias de conteúdo com pilar, canal e formato sugeridos"
+    tools:
+      - "context.md (ICP, canais, métricas)"
+      - "Histórico de posts (canal a canal)"
+
+  - id: "2"
+    name: "BRIEF"
+    owner: "content_strategist"
+    duration_estimate: "15-20 min por peça"
+    actions:
+      - "Selecionar temas do calendário ou da lista de ideias"
+      - "Para cada peça, preencher o template content-brief.md"
+      - "Definir: pilar, canal, formato, hook, pontos-chave, CTA, distribuição"
+      - "Classificar no Content Flywheel: Atenção / Autoridade / Receita"
+    output: "Brief preenchido por peça de conteúdo"
+    reference_files:
+      - "templates/content-brief.md"
+      - "frameworks/acfr-framework.md"
+    gate: "Brief incompleto (sem hook ou sem CTA) → não avança para criação"
+
+  - id: "3"
+    name: "CRIAÇÃO"
+    owner: "alex_hormozi + content_creator"
+    duration_estimate: "30-90 min por peça (varia por formato)"
+    actions:
+      - "Escrever ou roteirizar a peça seguindo o brief"
+      - "Garantir que o hook está nas primeiras 2 linhas"
+      - "Garantir que há exatamente 1 CTA claro"
+      - "Usar linguagem do ICP — não jargão da empresa"
+      - "Incluir dado específico ou exemplo real quando possível"
+    output: "Rascunho completo da peça de conteúdo"
+    time_estimates:
+      post_texto_linkedin: "20-30 min"
+      carrossel_linkedin: "45-60 min"
+      email_newsletter: "30-45 min"
+      artigo_blog: "90-120 min"
+      roteiro_reels: "20-30 min"
+      roteiro_video_longo: "60-90 min"
+
+  - id: "4"
+    name: "REVISÃO"
+    owner: "content_strategist"
+    duration_estimate: "10-15 min por peça"
+    actions:
+      - "Executar checklist-content-audit.md (10 pontos)"
+      - "Verificar: hook forte, CTA claro, linguagem do ICP, pilar correto"
+      - "Verificar alinhamento com a voz da marca e posicionamento"
+      - "Anotar ajustes se necessário"
+    output: "Conteúdo aprovado ou com feedback de ajuste específico"
+    gate: "Se hook fraco ou CTA ausente → retorna para criação com feedback pontual"
+
+  - id: "5"
+    name: "PUBLICAÇÃO"
+    owner: "marketing_owner"
+    duration_estimate: "10-15 min por peça"
+    actions:
+      - "Publicar no canal e formato definidos no brief"
+      - "Adicionar hashtags relevantes (LinkedIn: 3-5 hashtags de nicho)"
+      - "Agendar crosspost nos canais derivados (se aplicável)"
+      - "Registrar data, canal e link da publicação no log de conteúdo"
+    output: "Conteúdo publicado + link registrado"
+    tools:
+      - "Brevo (email)"
+      - "LinkedIn nativo ou Buffer"
+      - "Instagram nativo ou Canva scheduler"
+
+  - id: "6"
+    name: "MEDIÇÃO"
+    owner: "content_strategist"
+    trigger: "7 dias após publicação"
+    duration_estimate: "15-20 min (batch semanal)"
+    actions:
+      - "Coletar métricas por peça: alcance, engajamento, cliques, leads"
+      - "Comparar com benchmark do canal"
+      - "Identificar o top 1 e o pior 1 da semana"
+      - "Documentar o que funcionou (para swipe file)"
+    output: "Relatório semanal de performance + atualização do swipe file"
+    benchmarks:
+      linkedin_post:
+        engajamento_bom: ">2%"
+        engajamento_excelente: ">5%"
+      email:
+        open_rate_bom: ">25%"
+        ctr_bom: ">3%"
+      instagram:
+        alcance_bom: ">500 contas alcançadas"
+
+  - id: "7"
+    name: "REPURPOSING"
+    owner: "alex_hormozi + content_creator"
+    trigger: "Para peças que performaram acima do benchmark"
+    duration_estimate: "30-60 min por peça de origem"
+    actions:
+      - "Selecionar peças que performaram acima do benchmark"
+      - "Aplicar framework 1→5 de repurposing"
+      - "Para cada formato derivado, criar um novo brief simples"
+      - "Agendar publicação dos formatos derivados nas semanas seguintes"
+    output: "Até 5 formatos derivados por peça original selecionada"
+    repurpose_matrix:
+      artigo_blog:
+        - "Post LinkedIn texto (insight principal)"
+        - "Carrossel LinkedIn (visual do framework)"
+        - "Email newsletter (intro + link)"
+        - "Thread Twitter/X (pontos principais)"
+        - "Stories Instagram (dado principal)"
+      video_longo:
+        - "Reels/Shorts (clipe de 30-60s)"
+        - "Post LinkedIn com transcrição editada"
+        - "Email com link para o vídeo"
+        - "Carrossel com os pontos principais"
+        - "Citação visual para Stories"
+      case_de_cliente:
+        - "Post LinkedIn com resultado principal"
+        - "Email com caso completo"
+        - "Carrossel antes-depois"
+        - "Reels do depoimento"
+        - "Dado para usar em outros posts como prova social"
+
+error_handling:
+  brief_incompleto: "Solicita os campos faltantes (hook e CTA são obrigatórios)"
+  sem_capacidade_producao: "Reduz volume, prioriza Atenção + Receita — corta Autoridade se necessário"
+  conteudo_reprovado_2x: "Escala para @marketing com diagnóstico do problema de alinhamento"
+  sem_dados_de_resultado: "Publica com placeholder de case + flag para marketing coletar antes de usar"
+
+success_criteria:
+  - "100% das peças publicaram dentro do prazo do calendário"
+  - "Checklist de conteúdo executado por peça"
+  - "Métricas coletadas em 7 dias para todas as peças"
+  - "Peças acima do benchmark entram no repurposing"
+  - "Taxa de engajamento média do mês acima de 2% no LinkedIn"
